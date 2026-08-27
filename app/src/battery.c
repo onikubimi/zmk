@@ -36,16 +36,14 @@ static const struct device *battery;
 
 #if IS_ENABLED(CONFIG_ZMK_BATTERY_REPORTING_FETCH_MODE_LITHIUM_VOLTAGE)
 static uint8_t lithium_ion_mv_to_pct(int16_t bat_mv) {
-    // Simple linear approximation of a battery based off adafruit's discharge graph:
-    // https://learn.adafruit.com/li-ion-and-lipoly-batteries/voltages
+// コイン電池（CR2032）用残量計算: 2800mV(100%) ~ 2000mV(0%)
 
-    if (bat_mv >= 4200) {
+    if (bat_mv >= 2800) {
         return 100;
-    } else if (bat_mv <= 3450) {
+    } else if (bat_mv <= 2000) {
         return 0;
     }
-
-    return bat_mv * 2 / 15 - 459;
+    return (uint8_t)((bat_mv - 2000) * 100 / (2800 - 2000));
 }
 
 #endif // IS_ENABLED(CONFIG_ZMK_BATTERY_REPORTING_FETCH_MODE_LITHIUM_VOLTAGE)
