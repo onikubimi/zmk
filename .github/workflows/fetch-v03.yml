@@ -6,13 +6,11 @@ on:
 jobs:
   create-branch:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      workflows: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          token: ${{ secrets.MY_PAT }}
           fetch-depth: 0
 
       - name: Create v0.3-custom branch from upstream
@@ -22,6 +20,4 @@ jobs:
           git remote add upstream https://github.com/zmkfirmware/zmk.git
           git fetch upstream tag v0.3
           git checkout -b v0.3-custom v0.3
-          git rm -rf .github/workflows
-          git commit -m "Remove workflows to bypass push restriction"
           git push origin v0.3-custom -f
